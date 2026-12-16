@@ -502,10 +502,11 @@ export default function Home() {
                         <span className="inline-flex items-center whitespace-nowrap rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
                           {entry.when}
                         </span>
-                      ) : null}
-                      <span className="inline-flex items-center rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
-                        {entry.badge}
-                      </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
+                          {entry.badge}
+                        </span>
+                      )}
                     </div>
                     <h4 className="mt-3 font-display text-[32px] font-semibold leading-[1.02] tracking-[-0.01em] md:text-[clamp(2rem,4.6vw,3.625rem)]">
                       {entry.title}
