@@ -446,23 +446,24 @@ export default function Home() {
         {/* ============================================
             ABOUT
         ============================================ */}
-        <section id="about" className="relative overflow-hidden bg-white text-black">
-          {/* Experience — title and counters, then a ledger timeline and skill rows */}
+        <section id="about" className="relative overflow-hidden bg-background text-foreground">
+          {/* Experience — title and years, then a ledger timeline and skill rows */}
           <div
             data-nav-theme="dark"
             className="relative overflow-hidden bg-background text-foreground"
           >
             <div className="container relative mx-auto max-w-6xl px-6 pb-[86px] pt-20 md:px-12 md:pb-[140px]">
-              <div
-                data-reveal
-                className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
-              >
-                <h2 className="whitespace-nowrap font-display text-[36px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[56px]">
-                  Work experience
-                </h2>
+              {/* Title and years on the left, the timeline beside them from 1024px */}
+              <div className="lg:flex lg:items-start lg:justify-between lg:gap-12">
+                <div
+                  data-reveal
+                  className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between lg:shrink-0 lg:flex-col lg:items-start lg:justify-start lg:gap-6"
+                >
+                  <h2 className="whitespace-nowrap font-display text-[36px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[56px]">
+                    Work experience
+                  </h2>
 
-                <div className="grid w-full grid-cols-2 gap-6 md:flex md:w-auto md:shrink-0 md:items-center md:gap-14 lg:gap-8 xl:gap-14">
-                  <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-2">
+                  <div className="flex flex-col gap-1 md:shrink-0 md:flex-row md:items-baseline md:gap-2">
                     <h3 className="font-display text-[30px] font-semibold leading-none md:text-[42px]">
                       {yearsExperience}
                     </h3>
@@ -470,38 +471,30 @@ export default function Home() {
                       Years experience
                     </div>
                   </div>
-                  <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-2">
-                    <h3 className="font-display text-[30px] font-semibold leading-none md:text-[42px]">
-                      {projects.length}
-                    </h3>
-                    <div className="font-body text-[16px] leading-[1.4] text-foreground/80 md:text-[18px]">
-                      Projects shipped
-                    </div>
-                  </div>
                 </div>
-              </div>
 
-              {/* Timeline: a short rule per entry, the second step indented */}
-              <ol data-reveal className="mt-20 grid gap-11 md:mt-28">
-                {timeline.map((entry) => (
-                  <li key={entry.title} data-reveal className="work-step">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {entry.when ? (
-                        <span className="inline-flex items-center whitespace-nowrap rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
-                          {entry.when}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
-                          {entry.badge}
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="mt-3 font-display text-[32px] font-semibold leading-[1.02] tracking-[-0.01em] md:text-[clamp(2rem,4.6vw,3.625rem)]">
-                      {entry.title}
-                    </h4>
-                  </li>
-                ))}
-              </ol>
+                {/* Timeline: a short rule per entry, the second step indented */}
+                <ol data-reveal className="mt-20 grid gap-11 md:mt-28 lg:mt-5 lg:w-[52%]">
+                  {timeline.map((entry) => (
+                    <li key={entry.title} data-reveal className="work-step">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {entry.when ? (
+                          <span className="inline-flex items-center whitespace-nowrap rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
+                            {entry.when}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center rounded-[2px] bg-foreground px-2.5 py-0.5 font-body text-[16px] font-semibold leading-[1.25] text-background">
+                            {entry.badge}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="mt-3 font-display text-[32px] font-semibold leading-[1.02] tracking-[-0.01em] md:text-[clamp(2rem,4.6vw,3.625rem)] lg:text-[clamp(2rem,3.4vw,2.75rem)]">
+                        {entry.title}
+                      </h4>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
               {/* Skill groups: ruled rows, title on the left, each skill on its own line */}
               <div data-reveal className="mt-14 border-t border-foreground/25 md:mt-20">
@@ -531,20 +524,14 @@ export default function Home() {
         ============================================ */}
         <section
           id="work"
-          className="relative overflow-x-clip bg-background pt-24 pb-24 md:pt-32 md:pb-32"
+          className="relative overflow-x-clip bg-background pt-6 pb-24 md:pt-8 md:pb-32"
         >
           <div className="mx-auto w-full max-w-[84rem] px-6 md:px-12">
-            <h2
-              data-reveal
-              className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 font-display text-[40px] uppercase leading-[1] tracking-[-0.02em] text-foreground sm:text-[54px] xl:text-[80px]"
-            >
-              <span>Some of my</span>
-              <span className="font-playfair normal-case italic">recent work</span>
-            </h2>
+            <h2 className="sr-only">Recent work</h2>
 
             {/* Staggered scatter: wide and narrow photos alternate across a 12-column grid,
                 the narrow ones sit lower, and the copy is printed under each photo */}
-            <div className="mt-14 grid grid-cols-1 gap-y-14 md:mt-20 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:gap-y-16">
+            <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:gap-y-16">
               {projects.map((project, i) => {
                 const slot = showcaseSlots[i % showcaseSlots.length]!;
                 const media =
@@ -676,15 +663,10 @@ export default function Home() {
           className="relative overflow-hidden bg-background pt-24 pb-24 md:pt-32 md:pb-32"
         >
           <div className="mx-auto w-full max-w-[84rem] px-6 md:px-12">
-            <h2
-              data-reveal
-              className="font-display text-[34px] uppercase leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[44px] md:text-[clamp(2.25rem,4.4vw,4rem)]"
-            >
-              Questions? I&apos;ve got answers.
-            </h2>
+            <h2 className="sr-only">Frequently asked questions</h2>
 
             {/* Flip cards — the question is on the front; select a card to turn it over and read the answer */}
-            <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3">
               {faqs.map((faq, i) => {
                 const isOpen = openFaq === i;
                 return (
