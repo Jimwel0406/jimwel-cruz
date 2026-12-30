@@ -531,7 +531,7 @@ export default function Home() {
 
             {/* Staggered scatter: wide and narrow photos alternate across a 12-column grid,
                 the narrow ones sit lower, and the copy is printed under each photo */}
-            <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:gap-y-16">
+            <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-16 xl:gap-x-14">
               {projects.map((project, i) => {
                 const slot = showcaseSlots[i % showcaseSlots.length]!;
                 const media =
@@ -587,7 +587,7 @@ export default function Home() {
                         </span>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                      <div className="mt-6 flex flex-col items-start gap-3">
                         <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold uppercase leading-none tracking-[-0.02em] text-foreground">
                           {project.title}
                         </h3>
@@ -666,7 +666,7 @@ export default function Home() {
             <h2 className="sr-only">Frequently asked questions</h2>
 
             {/* Flip cards — the question is on the front; select a card to turn it over and read the answer */}
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 lg:grid-cols-3">
               {faqs.map((faq, i) => {
                 const isOpen = openFaq === i;
                 return (
@@ -681,7 +681,7 @@ export default function Home() {
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${i}`}
-                      className={`block w-full rounded-2xl text-left transition-[height] duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none md:h-[360px] ${
+                      className={`block w-full rounded-2xl text-left transition-[height] duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none lg:h-[420px] xl:h-[360px] ${
                         isOpen
                           ? faq.answer.length > 150
                             ? "h-[400px]"
@@ -698,10 +698,7 @@ export default function Home() {
                           <span className="font-display text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.08] tracking-[-0.02em]">
                             {faq.question}
                           </span>
-                          <span className="flex items-center justify-between gap-4">
-                            <span className="font-body text-[16px] font-semibold text-background">
-                              Read answer
-                            </span>
+                          <span className="flex justify-end">
                             <span
                               className="flex h-12 w-12 items-center justify-center rounded-full bg-background text-foreground"
                               aria-hidden="true"
@@ -727,10 +724,7 @@ export default function Home() {
                           <span className="font-body text-[16px] leading-[1.6] text-foreground md:text-[18px]">
                             {keepTerm(faq.answer)}
                           </span>
-                          <span className="flex items-center justify-between gap-4 border-t border-foreground pt-5">
-                            <span className="font-body text-[16px] font-semibold text-foreground">
-                              Close
-                            </span>
+                          <span className="flex justify-end border-t border-foreground pt-5">
                             <span
                               className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background"
                               aria-hidden="true"
