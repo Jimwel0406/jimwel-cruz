@@ -1,4 +1,5 @@
 import Container from "@/components/Container";
+import HeroLetter from "@/components/HeroLetter";
 import ContactSection from "@/components/ContactSection";
 import { useEffect, useState } from "react";
 import Head from "next/head";
@@ -387,8 +388,8 @@ export default function Home() {
           id="home"
           className="relative flex flex-col justify-center overflow-hidden bg-background px-6 pb-[120px] pt-[120px] md:px-12 md:pb-[160px] md:pt-[160px] lg:pb-[180px] lg:pt-[130px]"
         >
-          {/* Giant headline over the portrait: on large screens the two lines of the
-              headline are placed over the photo, the tools sit top left */}
+          {/* Giant headline around the 3D "J.": on large screens the two lines of the
+              headline sit above and beside it, the tools sit top left */}
           <div className="relative isolate mx-auto grid w-full max-w-[84rem] grid-cols-1 gap-14 md:grid-cols-[auto_minmax(0,440px)] md:items-center md:justify-center md:gap-12 lg:block lg:min-h-[min(72vh,660px)]">
             <div className="relative z-[1] lg:contents">
               {/* Soft glow around the copy only, moving slowly behind the text */}
@@ -435,22 +436,9 @@ export default function Home() {
             </div>
 
             <div
-              data-reveal
-              className="relative w-full md:max-w-[440px] md:justify-self-end lg:absolute lg:right-0 lg:top-[12vh] lg:max-w-none lg:w-[56%] lg:!transform-none"
+              className="hero-letter relative mx-auto w-full max-w-[440px] md:mx-0 md:-mr-6 md:w-[calc(100%_+_64px)] md:justify-self-end lg:absolute lg:right-[clamp(-260px,calc((84rem_-_100vw)_*_0.45),0px)] lg:top-[calc(12vh_+_1.5vw)] lg:w-[min(40vw,640px)] lg:max-w-none"
             >
-              <div className="relative z-[1] aspect-[3/4] overflow-hidden bg-card lg:aspect-[3/2]">
-                <Image
-                  src="/assets/me-hero.jpg"
-                  alt="Jimwel Cruz"
-                  fill
-                  sizes="(min-width: 1024px) 56vw, (min-width: 768px) 440px, 100vw"
-                  quality={90}
-                  priority
-                  draggable={false}
-                  onContextMenu={(e) => e.preventDefault()}
-                  className="select-none object-cover object-top"
-                />
-              </div>
+              <HeroLetter />
             </div>
           </div>
         </section>
@@ -467,13 +455,13 @@ export default function Home() {
             <div className="container relative mx-auto max-w-6xl px-6 pb-[86px] pt-20 md:px-12 md:pb-[140px]">
               <div
                 data-reveal
-                className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between"
+                className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
               >
-                <h2 className="font-display text-[36px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[56px]">
+                <h2 className="whitespace-nowrap font-display text-[36px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[56px]">
                   Work experience
                 </h2>
 
-                <div className="grid w-full grid-cols-2 gap-6 md:flex md:w-auto md:shrink-0 md:items-center md:gap-14">
+                <div className="grid w-full grid-cols-2 gap-6 md:flex md:w-auto md:shrink-0 md:items-center md:gap-14 lg:gap-8 xl:gap-14">
                   <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-2">
                     <h3 className="font-display text-[30px] font-semibold leading-none md:text-[42px]">
                       {yearsExperience}

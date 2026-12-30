@@ -8,8 +8,8 @@ export const SITE = {
   email: "jimwelscruz0406@gmail.com",
   github: "https://github.com/Jimwel0406",
   facebook: "https://www.facebook.com/jimwel.saraminez.cruz",
-  image: "/assets/me.jpg",
-  ogImage: "/og-image.png",
+  image: "/assets/logo-3d.jpg",
+  ogImage: "/og-image-j.png",
   locale: "en_US",
 } as const;
 
@@ -107,8 +107,8 @@ export const siteGraph: Record<string, unknown>[] = [
     image: {
       "@type": "ImageObject",
       url: absolute(SITE.image),
-      width: 1254,
-      height: 1254,
+      width: 1200,
+      height: 1200,
     },
     jobTitle: SITE.role,
     description: PERSON_DESCRIPTION,
