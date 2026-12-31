@@ -155,12 +155,6 @@ const skillGroups = [
   {
     title: "SEO",
     items: [
-      { label: "SEO", note: "Search Engine Optimization — actual search results." },
-      { label: "AEO", note: "Answer Engine Optimization — getting featured in AI answers." },
-      { label: "GEO", note: "Generative Engine Optimization — being cited by AI engines." },
-      "On-Page SEO / Semantic Markup",
-      "Structured Data (Schema.org / JSON-LD)",
-      "Metadata & Open Graph",
       "Core Web Vitals Optimization",
       "Google Search Console",
       "Bing Webmaster Tools",
@@ -263,9 +257,6 @@ const timeline = [
     title: "Diploma in Information Technology",
   },
 ];
-
-const skillLabel = (item: (typeof skillGroups)[number]["items"][number]) =>
-  typeof item === "string" ? item : item.label;
 
 export default function Home() {
   const yearsExperience = new Date().getFullYear() - START_YEAR;
@@ -508,7 +499,7 @@ export default function Home() {
                     </h4>
                     <ul className="grid gap-x-10 gap-y-1.5 font-body text-[18px] leading-[1.5] md:grid-cols-2">
                       {group.items.map((item) => (
-                        <li key={skillLabel(item)}>{skillLabel(item)}</li>
+                        <li key={item}>{item}</li>
                       ))}
                     </ul>
                   </div>

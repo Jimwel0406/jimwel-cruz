@@ -36,10 +36,7 @@
     "Stripe",
     "E-commerce development",
     "Web performance",
-    "Web accessibility",
-    "Technical SEO",
-    "Answer Engine Optimization",
-    "Generative Engine Optimization"
+    "Web accessibility"
   ],
   "hasOccupation": {
     "@type": "Occupation",

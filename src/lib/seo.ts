@@ -35,9 +35,6 @@ export const KNOWS_ABOUT = [
   "E-commerce development",
   "Web performance",
   "Web accessibility",
-  "Technical SEO",
-  "Answer Engine Optimization",
-  "Generative Engine Optimization",
 ];
 
 export const SERVICES = [
